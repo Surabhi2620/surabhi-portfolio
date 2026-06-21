@@ -1,206 +1,216 @@
 export default function Home() {
-  return (
-    <main className="bg-black text-white min-h-screen">
-      {/* Navbar */}
-      <nav className="fixed top-0 w-full bg-black/80 backdrop-blur border-b border-gray-800 z-50">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between">
-          <h1 className="font-bold text-xl">Surabhi Tikare</h1>
+const projects = [
+{
+title: "AI Resume Score Checker",
+desc: "Analyzes resumes against job descriptions and provides ATS scores, keyword matching, strengths, and improvement suggestions.",
+github: "https://github.com/Surabhi2620/ai-resume-score-checker",
+live: "https://ai-resume-score-checker-p7vsodr0r-surbhi26.vercel.app",
+},
+{
+title: "RAG Support Bot",
+desc: "AI-powered support bot using Retrieval Augmented Generation for intelligent responses.",
+github: "https://github.com/Surabhi2620/RAG-support-Bot-",
+},
+{
+title: "Resume Screening System",
+desc: "Automated resume screening and candidate evaluation system.",
+github: "https://github.com/Surabhi2620/resume-screening-system",
+},
+{
+title: "NLP Chatbot",
+desc: "Natural Language Processing chatbot capable of understanding user intent.",
+github: "https://github.com/Surabhi2620/chatbot-NLP3-",
+},
+{
+title: "Currency Converter",
+desc: "Currency conversion application with user-friendly interface.",
+github: "https://github.com/Surabhi2620/currencyconverter",
+},
+{
+title: "Library Book System",
+desc: "Library management system for handling books and records.",
+github: "https://github.com/Surabhi2620/Library-Book-System",
+},
+];
 
-          <div className="flex gap-6 text-gray-300">
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-          </div>
-        </div>
-      </nav>
+return ( <main className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-black text-white">
+{/* Navbar */} <nav className="sticky top-0 z-50 backdrop-blur-md bg-white/10 border-b border-white/10"> <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center"> <h1 className="font-bold text-xl">Surabhi Tikare</h1>
 
-      {/* Hero */}
-      <section
-        id="about"
-        className="min-h-screen flex flex-col justify-center items-center text-center px-6"
+```
+      <div className="hidden md:flex gap-6">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  {/* Hero */}
+  <section className="max-w-6xl mx-auto px-6 py-28 text-center">
+    <h1 className="text-6xl font-bold mb-4">
+      Surabhi Tikare
+    </h1>
+
+    <h2 className="text-2xl text-cyan-400 mb-6">
+      Aspiring Software Developer & AI Enthusiast
+    </h2>
+
+    <p className="max-w-3xl mx-auto text-gray-300 text-lg">
+      Passionate about building web applications, AI-powered tools,
+      NLP systems, and practical software solutions that solve
+      real-world problems.
+    </p>
+
+    <div className="flex flex-wrap justify-center gap-4 mt-8">
+      <a
+        href="#projects"
+        className="px-6 py-3 rounded-xl bg-cyan-500 text-black font-semibold"
       >
-        <h1 className="text-6xl font-bold mb-6">
-          Surabhi Tikare
-        </h1>
+        View Projects
+      </a>
 
-        <h2 className="text-2xl text-gray-400 mb-6">
-          Aspiring Software Developer
-        </h2>
+      <a
+        href="https://github.com/Surabhi2620"
+        target="_blank"
+        className="px-6 py-3 rounded-xl border border-white/20"
+      >
+        GitHub
+      </a>
 
-        <p className="max-w-3xl text-lg text-gray-300">
-          Building web applications with React, Next.js and AI-powered
-          solutions. Passionate about software development, problem-solving,
-          and creating practical tools that improve everyday workflows.
-        </p>
+      <a
+        href="https://www.linkedin.com/in/surabhi-tikare-a1780b333/"
+        target="_blank"
+        className="px-6 py-3 rounded-xl border border-white/20"
+      >
+        LinkedIn
+      </a>
+    </div>
+  </section>
 
-        <div className="flex gap-4 mt-8">
-          <a
-            href="#projects"
-            className="px-6 py-3 rounded-lg bg-white text-black font-semibold"
-          >
-            View Projects
-          </a>
+  {/* About */}
+  <section id="about" className="max-w-6xl mx-auto px-6 py-12">
+    <div className="backdrop-blur-lg bg-white/10 border border-white/10 rounded-3xl p-8">
+      <h2 className="text-4xl font-bold mb-4">About Me</h2>
 
-          <a
-            href="https://github.com/Surabhi2620"
-            target="_blank"
-            className="px-6 py-3 rounded-lg border border-gray-600"
-          >
-            GitHub
-          </a>
+      <p className="text-gray-300 leading-8">
+        I am an aspiring Software Developer with a strong interest in
+        web development, artificial intelligence, and natural language
+        processing. I enjoy building practical applications and
+        continuously improving my technical skills through real-world
+        projects.
+      </p>
+    </div>
+  </section>
+
+  {/* Skills */}
+  <section id="skills" className="max-w-6xl mx-auto px-6 py-16">
+    <h2 className="text-4xl font-bold mb-8">Skills</h2>
+
+    <div className="grid md:grid-cols-3 gap-6">
+      {[
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "React",
+        "Next.js",
+        "Python",
+        "Git",
+        "GitHub",
+        "NLP",
+        "RAG",
+        "AI Tools",
+        "Prompt Engineering",
+      ].map((skill) => (
+        <div
+          key={skill}
+          className="backdrop-blur-lg bg-white/10 border border-white/10 rounded-2xl p-6 text-center"
+        >
+          {skill}
         </div>
-      </section>
+      ))}
+    </div>
+  </section>
 
-      {/* Skills */}
-      <section id="skills" className="max-w-6xl mx-auto px-6 py-20">
-        <h2 className="text-5xl font-bold mb-12">Skills</h2>
+  {/* Projects */}
+  <section id="projects" className="max-w-6xl mx-auto px-6 py-16">
+    <h2 className="text-4xl font-bold mb-8">Projects</h2>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {[
-            "HTML",
-            "CSS",
-            "JavaScript",
-            "React",
-            "Next.js",
-            "Python",
-            "Git",
-            "GitHub",
-            "AI Tools",
-          ].map((skill) => (
-            <div
-              key={skill}
-              className="bg-zinc-900 rounded-2xl p-8 text-center text-2xl hover:scale-105 transition"
-            >
-              {skill}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Projects */}
-      <section id="projects" className="max-w-6xl mx-auto px-6 py-20">
-        <h2 className="text-5xl font-bold mb-12">Projects</h2>
-
-        <div className="bg-zinc-900 rounded-3xl p-10">
-          <h3 className="text-4xl font-bold mb-4">
-            AI Resume Score Checker
+    <div className="grid md:grid-cols-2 gap-6">
+      {projects.map((project) => (
+        <div
+          key={project.title}
+          className="backdrop-blur-lg bg-white/10 border border-white/10 rounded-3xl p-6"
+        >
+          <h3 className="text-2xl font-bold mb-3">
+            {project.title}
           </h3>
 
-          <p className="text-gray-400 text-lg mb-6">
-            Analyzes resumes against job descriptions and provides ATS scores,
-            keyword matching, strengths, and improvement suggestions.
+          <p className="text-gray-300 mb-5">
+            {project.desc}
           </p>
 
-          <div className="flex flex-wrap gap-3 mb-8">
-            {[
-              "Next.js",
-              "React",
-              "TypeScript",
-              "Tailwind CSS",
-              "Vercel",
-            ].map((tech) => (
-              <span
-                key={tech}
-                className="bg-black px-4 py-2 rounded-full border border-gray-700"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-
-          <div className="flex gap-4">
+          <div className="flex gap-3 flex-wrap">
             <a
-              href="https://ai-resume-score-checker-p7vsodr0r-surbhi26.vercel.app"
+              href={project.github}
               target="_blank"
-              className="bg-white text-black px-6 py-3 rounded-lg font-semibold"
-            >
-              Live Demo
-            </a>
-
-            <a
-              href="https://github.com/Surabhi2620/ai-resume-score-checker"
-              target="_blank"
-              className="border border-gray-500 px-6 py-3 rounded-lg"
+              className="px-4 py-2 rounded-xl border border-white/20"
             >
               GitHub
             </a>
+
+            {"live" in project && (
+              <a
+                href={project.live}
+                target="_blank"
+                className="px-4 py-2 rounded-xl bg-cyan-500 text-black"
+              >
+                Live Demo
+              </a>
+            )}
           </div>
         </div>
+      ))}
+    </div>
+  </section>
 
-        {/* Portfolio Project */}
-        <div className="bg-zinc-900 rounded-3xl p-10 mt-8">
-          <h3 className="text-4xl font-bold mb-4">
-            Personal Portfolio
-          </h3>
+  {/* Contact */}
+  <section id="contact" className="max-w-6xl mx-auto px-6 py-16">
+    <div className="backdrop-blur-lg bg-white/10 border border-white/10 rounded-3xl p-8 text-center">
+      <h2 className="text-4xl font-bold mb-6">Contact</h2>
 
-          <p className="text-gray-400 text-lg">
-            Responsive portfolio website built using Next.js and Tailwind CSS
-            to showcase skills, projects, and development journey.
-          </p>
-        </div>
-      </section>
+      <p className="mb-4">
+        📧 surabhitikare@gmail.com
+      </p>
 
-      {/* GitHub Section */}
-      <section className="max-w-6xl mx-auto px-6 py-20">
-        <h2 className="text-5xl font-bold mb-12">
-          GitHub Profile
-        </h2>
+      <div className="flex justify-center gap-4 flex-wrap">
+        <a
+          href="https://github.com/Surabhi2620"
+          target="_blank"
+          className="px-5 py-3 rounded-xl border border-white/20"
+        >
+          GitHub
+        </a>
 
-        <div className="bg-zinc-900 rounded-3xl p-10">
-          <p className="text-xl text-gray-300 mb-6">
-            Continuously learning, building projects, and exploring modern web
-            development technologies.
-          </p>
+        <a
+          href="https://www.linkedin.com/in/surabhi-tikare-a1780b333/"
+          target="_blank"
+          className="px-5 py-3 rounded-xl border border-white/20"
+        >
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
 
-          <a
-            href="https://github.com/Surabhi2620"
-            target="_blank"
-            className="bg-white text-black px-6 py-3 rounded-lg font-semibold"
-          >
-            Visit GitHub
-          </a>
-        </div>
-      </section>
+  <footer className="text-center py-8 text-gray-400">
+    © 2026 Surabhi Tikare • Built with Next.js & Tailwind CSS
+  </footer>
+</main>
 
-      {/* Contact */}
-      <section
-        id="contact"
-        className="max-w-6xl mx-auto px-6 py-20 text-center"
-      >
-        <h2 className="text-5xl font-bold mb-12">Contact</h2>
 
-        <div className="flex flex-wrap justify-center gap-4">
-          <a
-            href="mailto:your-email@example.com"
-            className="bg-white text-black px-6 py-3 rounded-lg font-semibold"
-          >
-            Email
-          </a>
-
-          <a
-            href="https://github.com/Surabhi2620"
-            target="_blank"
-            className="border border-gray-500 px-6 py-3 rounded-lg"
-          >
-            GitHub
-          </a>
-
-          <a
-            href="#"
-            className="border border-gray-500 px-6 py-3 rounded-lg"
-          >
-            LinkedIn
-          </a>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="border-t border-gray-800 py-8 text-center text-gray-500">
-        © 2026 Surabhi Tikare • Built with Next.js & Tailwind CSS
-      </footer>
-    </main>
-  );
+);
 }
+
 
 
